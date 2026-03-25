@@ -29,6 +29,9 @@ export TARGET_REGION=us-west-2  # ===== 修改为你的目标区域 =====
 export CDK_DEFAULT_REGION=$TARGET_REGION
 export CDK_DEFAULT_ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 export PATH="$HOME/.local/bin:$PATH"
+
+# 创建以区域命名的工作目录（同一环境两人共用，各自部署到不同 region）
+mkdir -p ~/openclaw-$TARGET_REGION && cd ~/openclaw-$TARGET_REGION
 ```
 
 ---
