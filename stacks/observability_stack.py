@@ -118,7 +118,7 @@ class ObservabilityStack(Stack):
         dashboard = cw.Dashboard(
             self,
             "OperationsDashboard",
-            dashboard_name="OpenClaw-Operations",
+            dashboard_name=f"OpenClaw-Operations-{region}",
         )
 
         # Bedrock metrics

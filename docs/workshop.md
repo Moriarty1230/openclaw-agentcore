@@ -184,19 +184,7 @@ cdk synth
 
 这会运行 cdk-nag 安全检查，确保无错误。
 
-### 3.6 代码修复（部署前必须执行）
-
-以下修复解决项目代码中的已知问题，所有修复均为必须。
-
-#### 3.6.0 禁用 BrowserCustom（避免 HandlerInternalFailure）
-
-> `AWS::BedrockAgentCore::BrowserCustom` 在部分账号下会报内部错误，通过写入 `cdk.json` 提前禁用。
-
-```bash
-sed -i 's/"context": {/"context": {\n    "enable_browser": false,/' cdk.json
-```
-
-#### 3.6.1 修复 VPC 可用区兼容性
+### 3.6 修复 VPC 可用区兼容性（部署前必须执行）
 
 > 代码中使用 `max_azs=2`，CDK 会自动选择前两个 AZ。但 AgentCore Runtime 并非所有 AZ 都支持，如果自动选中的 AZ 不支持 AgentCore，部署会失败。需要替换为当前区域中确认可用的 AZ。
 
@@ -214,38 +202,6 @@ echo "当前账户 ($CDK_DEFAULT_REGION) 使用的 AZ: $AZ1, $AZ2"
 
 # 将 max_azs=2 替换为指定的 AZ
 sed -i "s/max_azs=2,/availability_zones=[\"${AZ1}\", \"${AZ2}\"],/" stacks/vpc_stack.py
-```
-
-#### 3.6.2 修复 Marketplace IAM 权限
-
-> Claude Sonnet 4.6 等较新模型通过 AWS Marketplace 提供，AgentCore 执行角色需要额外权限，否则调用 Bedrock 会报 502。
-
-```bash
-sed -i '/# --- S3 Bucket for Per-User File Storage/i\        # AWS Marketplace — required for Bedrock model access verification\n        self.execution_role.add_to_policy(\n            iam.PolicyStatement(\n                actions=[\n                    "aws-marketplace:ViewSubscriptions",\n                    "aws-marketplace:Subscribe",\n                ],\n                resources=["*"],\n            )\n        )\n' stacks/agentcore_stack.py
-```
-
-#### 3.6.3 修复飞书加密 Challenge 验证
-
-> 飞书配置了 Encrypt Key 后，webhook URL 验证请求体是加密的，需要先解密才能处理 challenge。
-
-```bash
-sed -i '/elif path.endswith("\/webhook\/feishu"):/,/event_data = json.loads(body) if isinstance(body, str) else body/{
-  /event_data = json.loads(body) if isinstance(body, str) else body/a\
-            # Decrypt if encrypted (Encrypt Key enabled)\
-            if "encrypt" in event_data and "header" not in event_data:\
-                decrypted = _decrypt_feishu_event(event_data)\
-                if decrypted:\
-                    event_data = json.loads(decrypted)
-}' lambda/router/index.py
-```
-
-#### 3.6.4 修复 CloudWatch Dashboard 名称冲突
-
-> CloudWatch Dashboard 是全局资源（ARN 中无 region），同名 dashboard 在不同区域部署会冲突。需要在名称中加上 region 后缀。
-
-```bash
-sed -i 's/dashboard_name="OpenClaw-Operations"/dashboard_name=f"OpenClaw-Operations-{region}"/' stacks/observability_stack.py
-sed -i 's/dashboard_name="OpenClaw-Token-Analytics"/dashboard_name=f"OpenClaw-Token-Analytics-{self.region}"/' stacks/token_monitoring_stack.py
 ```
 
 ### 3.7 部署

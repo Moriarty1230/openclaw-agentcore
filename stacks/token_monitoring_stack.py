@@ -185,7 +185,7 @@ class TokenMonitoringStack(Stack):
         dashboard = cw.Dashboard(
             self,
             "TokenAnalyticsDashboard",
-            dashboard_name="OpenClaw-Token-Analytics",
+            dashboard_name=f"OpenClaw-Token-Analytics-{self.region}",
         )
 
         dashboard.add_widgets(

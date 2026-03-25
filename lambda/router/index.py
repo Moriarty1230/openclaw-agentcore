@@ -1875,6 +1875,11 @@ def handler(event, context):
         # Feishu URL verification challenge — must respond synchronously
         try:
             event_data = json.loads(body) if isinstance(body, str) else body
+            # Decrypt if encrypted (Encrypt Key enabled)
+            if "encrypt" in event_data and "header" not in event_data:
+                decrypted = _decrypt_feishu_event(event_data)
+                if decrypted:
+                    event_data = json.loads(decrypted)
             if event_data.get("type") == "url_verification":
                 challenge = str(event_data.get("challenge", ""))
                 if not re.match(r'^[a-zA-Z0-9_\-\.]{1,200}$', challenge):

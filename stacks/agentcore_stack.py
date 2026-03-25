@@ -270,6 +270,17 @@ class AgentCoreStack(Stack):
             )
         )
 
+        # AWS Marketplace — required for Bedrock model access verification
+        self.execution_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=[
+                    "aws-marketplace:ViewSubscriptions",
+                    "aws-marketplace:Subscribe",
+                ],
+                resources=["*"],
+            )
+        )
+
         # --- S3 Bucket for Per-User File Storage ------------------------------
         user_files_ttl_days = int(
             self.node.try_get_context("user_files_ttl_days") or "365"
