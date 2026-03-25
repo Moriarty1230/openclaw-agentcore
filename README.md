@@ -1,5 +1,7 @@
 # OpenClaw on AWS Bedrock AgentCore
 
+> 📖 **Workshop 操作文档**: [docs/workshop.md](docs/workshop.md)
+
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue.svg)](LICENSE)
 [![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange.svg)]()
 [![AWS CDK](https://img.shields.io/badge/AWS%20CDK-v2-yellow.svg)]()
