@@ -148,7 +148,7 @@ echo "通过: $PASS / 失败: $FAIL"
 ### 3.1 克隆项目
 
 ```bash
-git clone https://github.com/aws-samples/sample-host-openclaw-on-amazon-bedrock-agentcore.git
+git clone https://github.com/Moriarty1230/openclaw-agentcore.git sample-host-openclaw-on-amazon-bedrock-agentcore
 cd sample-host-openclaw-on-amazon-bedrock-agentcore
 ```
 
