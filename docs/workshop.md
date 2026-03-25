@@ -31,8 +31,6 @@ export PATH="$HOME/.local/bin:$PATH"
 
 ## Part 1：前置条件清单
 
-Workshop 环境已预装以下工具，无需手动安装：
-
 | # | 工具 | 最低版本 | 用途 |
 |---|------|----------|------|
 | 1 | AWS CLI v2 | v2 | 凭证管理、CDK 部署、Secrets Manager 操作 |
