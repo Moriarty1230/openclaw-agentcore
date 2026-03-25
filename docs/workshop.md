@@ -2,6 +2,10 @@
 
 > 原始项目地址: https://github.com/aws-samples/sample-host-openclaw-on-amazon-bedrock-agentcore
 
+## 架构总览
+
+![OpenClaw on Amazon Bedrock AgentCore — Architecture](architecture-diagram.png)
+
 ---
 
 ## 步骤总览
